@@ -1,0 +1,6 @@
+# Páginas de error amigables en Apache (Laragon)
+ErrorDocument 404 /emprendelocal/404.php
+ErrorDocument 500 /emprendelocal/error.php
+
+# Evita que se listen archivos de carpetas sin index.php
+Options -Indexes

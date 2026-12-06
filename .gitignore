@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------------
+# Archivos locales que NO deben subirse a Git
+# ---------------------------------------------------------------------
+
+# Configuración con credenciales (se copia desde config.example.php)
+/config/config.php
+/config/google.php
+
+# Dependencias instaladas localmente (no se suben al repositorio)
+/vendor/
+
+# Imágenes subidas por los usuarios
+/assets/img/uploads/*
+!/assets/img/uploads/.gitkeep
+
+# Archivos del sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/

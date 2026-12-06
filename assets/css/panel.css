@@ -1,0 +1,257 @@
+/* =====================================================================
+   panel.css - Personalización de AdminLTE 3.2 para EmprendeLocal
+   Combina con el sistema de diseño (azul marino #0B2545 y verde #16A34A)
+   ===================================================================== */
+
+:root {
+    --el-navy: #0B2545;
+    --el-navy-2: #13315C;
+    --el-green: #16A34A;
+    --el-green-2: #22C55E;
+    --el-amber: #F59E0B;
+    --el-bg: #F6F8FB;
+    --el-text: #0F172A;
+    --el-muted: #475569;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--el-text);
+    background-color: var(--el-bg);
+}
+
+h1, h2, h3, h4, h5, h6,
+.brand-link,
+.small-box h3,
+.info-box-number {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.content-wrapper {
+    background-color: var(--el-bg);
+}
+
+/* Navbar superior */
+.main-header.navbar {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.panel-saludo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: #ECFDF5;
+    color: #15803D;
+    border: 1px solid #BBF7D0;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Sidebar azul marino */
+.main-sidebar.sidebar-dark-primary {
+    background: linear-gradient(180deg, var(--el-navy) 0%, #071930 100%);
+    box-shadow: 4px 0 24px rgba(11, 37, 69, 0.16);
+}
+
+.brand-link {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-logo-panel {
+    height: 30px;
+    width: auto;
+}
+
+.user-panel {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+.avatar-panel-iniciales {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--el-green), var(--el-green-2));
+    color: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link {
+    border-radius: 12px;
+    margin: 2px 8px;
+    color: rgba(226, 232, 240, 0.88);
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+}
+
+.sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background: linear-gradient(135deg, var(--el-green) 0%, var(--el-green-2) 100%);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    font-weight: 600;
+}
+
+.nav-sidebar .nav-header {
+    color: rgba(148, 163, 184, 0.8);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+/* Tarjetas y KPIs */
+.card {
+    border: 1px solid #E2E8F0;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    overflow: hidden;
+}
+
+.card-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #F1F5F9;
+    padding: 0.95rem 1.25rem;
+}
+
+.card-title {
+    font-weight: 700;
+    color: var(--el-navy);
+}
+
+.small-box {
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+    border: 0;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.small-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+}
+
+.small-box.bg-success {
+    background: linear-gradient(135deg, #16A34A 0%, #22C55E 100%) !important;
+}
+
+.small-box.bg-info {
+    background: linear-gradient(135deg, #0B2545 0%, #1D4E89 100%) !important;
+}
+
+.small-box.bg-primary {
+    background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+}
+
+.small-box.bg-warning {
+    background: linear-gradient(135deg, #D97706 0%, #F59E0B 100%) !important;
+    color: #FFFFFF !important;
+}
+
+.small-box.bg-warning .icon,
+.small-box.bg-warning .small-box-footer {
+    color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.small-box.bg-danger {
+    background: linear-gradient(135deg, #DC2626 0%, #EF4444 100%) !important;
+}
+
+.small-box.bg-secondary {
+    background: linear-gradient(135deg, #475569 0%, #64748B 100%) !important;
+}
+
+.small-box h3 {
+    font-size: 1.95rem;
+    font-weight: 800;
+}
+
+.info-box {
+    border-radius: 16px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    padding: 0.65rem;
+}
+
+.info-box-icon {
+    border-radius: 12px;
+}
+
+/* Tablas y badges */
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: #F8FAFC;
+    color: var(--el-muted);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-top: 0;
+    border-bottom: 1px solid #E2E8F0;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+
+.table td {
+    vertical-align: middle;
+    border-color: #F1F5F9;
+}
+
+.badge {
+    border-radius: 999px;
+    padding: 0.35em 0.75em;
+    font-weight: 600;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--el-green) 0%, var(--el-green-2) 100%);
+    border-color: var(--el-green);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--el-navy) 0%, var(--el-navy-2) 100%);
+    border-color: var(--el-navy);
+}
+
+.main-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E2E8F0;
+    color: var(--el-muted);
+}
+
+.badge-plan-premium {
+    background: linear-gradient(135deg, #F59E0B, #FBBF24);
+    color: #451A03;
+}
+
+.badge-plan-impulso {
+    background: linear-gradient(135deg, #0B2545, #1D4E89);
+    color: #FFFFFF;
+}
+
+.badge-plan-gratis {
+    background-color: #E2E8F0;
+    color: #334155;
+}

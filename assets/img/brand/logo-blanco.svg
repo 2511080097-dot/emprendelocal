@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 52" width="270" height="52" role="img" aria-label="EmprendeLocal">
+  <defs>
+    <linearGradient id="elPinDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <!-- Símbolo -->
+  <g transform="translate(2, 2) scale(0.75)">
+    <path d="M32 4C18.745 4 8 14.745 8 28c0 15.2 19.6 30.1 22.4 32.1a2.8 2.8 0 0 0 3.2 0C36.4 58.1 56 43.2 56 28 56 14.745 45.255 4 32 4z" fill="url(#elPinDark)"/>
+    <path d="M47 7c4.5 0 8 3.2 8 7.5-4.5 0-8-3.2-8-7.5z" fill="#86EFAC"/>
+    <path d="M19 23.5L22 17h20l3 6.5a3.5 3.5 0 0 1-6.5 1.7 3.5 3.5 0 0 1-6.5 0 3.5 3.5 0 0 1-6.5 0A3.5 3.5 0 0 1 19 23.5z" fill="#FFFFFF"/>
+    <path d="M22 28.5h20V39a2 2 0 0 1-2 2H24a2 2 0 0 1-2-2V28.5z" fill="#FFFFFF"/>
+    <rect x="29" y="32" width="6" height="9" rx="1.2" fill="#0B2545"/>
+  </g>
+  <!-- Wordmark -->
+  <text x="54" y="34" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#FFFFFF">Emprende</tspan><tspan fill="#22C55E">Local</tspan>
+  </text>
+</svg>

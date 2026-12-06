@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="EmprendeLocal">
+  <defs>
+    <linearGradient id="elFavGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0B2545"/>
+  <path d="M32 10C21.5 10 13 18.5 13 29c0 12.2 15.6 23.8 17.7 25.3a2.2 2.2 0 0 0 2.6 0C35.4 52.8 51 41.2 51 29c0-10.5-8.5-19-19-19z" fill="url(#elFavGrad)"/>
+  <path d="M21 26l2.5-5.5h17L43 26a3 3 0 0 1-5.5 1.4 3 3 0 0 1-5.5 0 3 3 0 0 1-5.5 0A3 3 0 0 1 21 26z" fill="#FFFFFF"/>
+  <path d="M23.5 30h17v8.5a1.5 1.5 0 0 1-1.5 1.5H25a1.5 1.5 0 0 1-1.5-1.5V30z" fill="#FFFFFF"/>
+  <rect x="29.5" y="33" width="5" height="7" rx="1" fill="#0B2545"/>
+</svg>
