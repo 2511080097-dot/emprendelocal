@@ -35,7 +35,7 @@ $integrantes = [
         'aporte' => 'Me encargo de desarrollar y mantener la parte frontend del sistema, asegurando una experiencia de usuario intuitiva y atractiva.',
         'foto' => 'ruth.jpg',
         'github' => '',
-        'instagram' => '',
+        'instagram' => '@pulguita.33',
         'telefono' => '989432115',
         'correo' => '2511140382@undc.edu.pe',
     ],
