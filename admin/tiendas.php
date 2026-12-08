@@ -114,7 +114,7 @@ try {
          FROM tiendas t
          JOIN usuarios u ON u.id = t.usuario_id
          LEFT JOIN planes pl ON pl.id = t.plan_id
-         ORDER BY FIELD(t.estado, 'pendiente', 'activa', 'inactiva'), t.nombre_comercial ASC"
+         ORDER BY CASE t.estado WHEN 'pendiente' THEN 1 WHEN 'activa' THEN 2 WHEN 'inactiva' THEN 3 ELSE 4 END, t.nombre_comercial ASC"
     )->fetchAll();
 } catch (PDOException $e) {
     $error = 'No se pudieron cargar las tiendas. Revisa la conexión a la base de datos.';

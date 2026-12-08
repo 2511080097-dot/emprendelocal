@@ -117,7 +117,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                      VALUES (?, ?, ?, ?, 'activo')"
                 );
                 $stmt->execute([$datos['nombre'], $datos['correo'], $hash, $rol]);
-                $usuarioId = (int) $pdo->lastInsertId();
+                $usuarioId = (int) $pdo->lastInsertId('usuarios_id_seq');
 
                 if ($esEmprendedor) {
                     // Buscamos el plan elegido.
@@ -149,7 +149,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
                         $planInicio,
                         $planFin,
                     ]);
-                    $tiendaId = (int) $pdo->lastInsertId();
+                    $tiendaId = (int) $pdo->lastInsertId('tiendas_id_seq');
 
                     // Creamos el registro de solicitud de aprobación.
                     $stmt = $pdo->prepare(

@@ -42,10 +42,10 @@ try {
     $params = [];
 
     if ($q !== '') {
-        $sql .= " AND (t.nombre_comercial LIKE ? OR t.descripcion LIKE ? OR t.rubro LIKE ?
+        $sql .= " AND (t.nombre_comercial ILIKE ? OR t.descripcion ILIKE ? OR t.rubro ILIKE ?
                        OR EXISTS (SELECT 1 FROM productos p2
                                   WHERE p2.tienda_id = t.id AND p2.activo = 1
-                                    AND p2.nombre LIKE ?))";
+                                    AND p2.nombre ILIKE ?))";
         $like = '%' . $q . '%';
         array_push($params, $like, $like, $like, $like);
     }
@@ -59,7 +59,7 @@ try {
         $sql .= ' AND t.distrito = ?';
         $params[] = $zona;
     }
-    $sql .= ' ORDER BY prioridad_plan DESC, MD5(CONCAT(t.id, CURDATE())) ASC';
+    $sql .= ' ORDER BY prioridad_plan DESC, MD5(CONCAT(t.id, CURRENT_DATE)) ASC';
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
@@ -72,7 +72,7 @@ try {
                         {$exprCodigo} AS plan_codigo,
                         (SELECT MAX(pr.descuento) FROM promociones pr
                          WHERE pr.tienda_id = t.id AND pr.activo = 1
-                           AND CURDATE() BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
+                           AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
                  FROM productos p
                  JOIN tiendas t ON t.id = p.tienda_id
                  LEFT JOIN planes pl ON pl.id = t.plan_id
@@ -81,7 +81,7 @@ try {
         $paramsP = [];
 
         if ($q !== '') {
-            $sqlP .= ' AND p.nombre LIKE ?';
+            $sqlP .= ' AND p.nombre ILIKE ?';
             $paramsP[] = '%' . $q . '%';
         }
         if ($categoriaId > 0) {
@@ -92,7 +92,7 @@ try {
             $sqlP .= ' AND t.distrito = ?';
             $paramsP[] = $zona;
         }
-        $sqlP .= ' ORDER BY prioridad_plan DESC, MD5(CONCAT(p.id, CURDATE())) ASC LIMIT 24';
+        $sqlP .= ' ORDER BY prioridad_plan DESC, MD5(CONCAT(p.id, CURRENT_DATE)) ASC LIMIT 24';
 
         $stmt = $pdo->prepare($sqlP);
         $stmt->execute($paramsP);

@@ -26,8 +26,8 @@ try {
          LEFT JOIN planes pl ON pl.id = t.plan_id
          WHERE pr.activo = 1
            AND t.estado = 'activa'
-           AND CURDATE() BETWEEN pr.fecha_inicio AND pr.fecha_fin
-         ORDER BY prioridad_plan DESC, pr.descuento DESC, MD5(CONCAT(pr.id, CURDATE())) ASC"
+           AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin
+         ORDER BY prioridad_plan DESC, pr.descuento DESC, MD5(CONCAT(pr.id, CURRENT_DATE)) ASC"
     )->fetchAll();
 } catch (PDOException $e) {
     $error = 'No se pudieron cargar las ofertas. Revisa la conexión a la base de datos.';

@@ -80,8 +80,8 @@ try {
         "SELECT COALESCE(SUM(monto), 0)
          FROM suscripciones
          WHERE estado IN ('activa', 'vencida')
-           AND YEAR(fecha_inicio) = YEAR(CURDATE())
-           AND MONTH(fecha_inicio) = MONTH(CURDATE())"
+           AND EXTRACT(YEAR FROM fecha_inicio) = EXTRACT(YEAR FROM CURRENT_DATE)
+           AND EXTRACT(MONTH FROM fecha_inicio) = EXTRACT(MONTH FROM CURRENT_DATE)"
     )->fetchColumn();
 
     // Solicitudes pendientes.
@@ -123,13 +123,13 @@ try {
 
     // Gráfico 1: Registros por mes (clientes vs emprendedores).
     $filasReg = $pdo->query(
-        "SELECT DATE_FORMAT(fecha_registro, '%Y-%m') AS mes,
+        "SELECT to_char(fecha_registro, 'YYYY-MM') AS mes,
                 SUM(CASE WHEN rol = 'cliente' THEN 1 ELSE 0 END) AS clientes,
                 SUM(CASE WHEN rol = 'emprendedor' THEN 1 ELSE 0 END) AS emprendedores
          FROM usuarios
          WHERE rol IN ('cliente', 'emprendedor')
-           AND fecha_registro >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-         GROUP BY DATE_FORMAT(fecha_registro, '%Y-%m')
+           AND fecha_registro >= (CURRENT_DATE - INTERVAL '6 months')
+         GROUP BY to_char(fecha_registro, 'YYYY-MM')
          ORDER BY mes ASC"
     )->fetchAll();
     foreach ($filasReg as $fr) {

@@ -2,7 +2,7 @@
 /**
  * probar_conexion.php
  * ------------------------------------------------------------------
- * Página de diagnóstico: intenta conectarse a MySQL con PDO y muestra
+ * Página de diagnóstico: intenta conectarse a Supabase (PostgreSQL) con PDO y muestra
  * "Conexión exitosa" o el error. Sirve para comprobar que config.php
  * y la base de datos están bien antes de seguir.
  *
@@ -18,24 +18,24 @@ $detalle = '';
 
 try {
     // Construimos la misma cadena de conexión que usa conexion.php.
-    $dsn = 'mysql:host=' . DB_HOST
+    $dsn = 'pgsql:host=' . DB_HOST
          . ';port=' . DB_PORT
          . ';dbname=' . DB_NAME
-         . ';charset=' . DB_CHARSET;
+         . ';sslmode=' . DB_SSLMODE;
 
     $pdo = new PDO($dsn, DB_USER, DB_PASS, [
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
     ]);
 
     // Consulta sencilla para leer la versión del servidor.
-    $version = $pdo->query('SELECT VERSION()')->fetchColumn();
+    $version = $pdo->query('SELECT version()')->fetchColumn();
 
     // Contamos las tablas para confirmar que el SQL fue importado.
-    $tablas = $pdo->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN);
+    $tablas = $pdo->query("SELECT table_name FROM information_schema.tables WHERE table_schema = 'public'")->fetchAll(PDO::FETCH_COLUMN);
 
     $ok = true;
     $mensaje = 'Conexión exitosa';
-    $detalle = 'Servidor MySQL ' . $version . ' · Base de datos "' . DB_NAME . '" · '
+    $detalle = 'Servidor ' . $version . ' · Base de datos "' . DB_NAME . '" · '
              . count($tablas) . ' tablas encontradas.';
 } catch (PDOException $e) {
     $mensaje = 'No se pudo conectar a la base de datos';

@@ -63,7 +63,7 @@ if ($id <= 0) {
                 "SELECT titulo, descuento, fecha_inicio, fecha_fin
                  FROM promociones
                  WHERE tienda_id = ? AND activo = 1
-                   AND CURDATE() BETWEEN fecha_inicio AND fecha_fin
+                   AND CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin
                  ORDER BY descuento DESC"
             );
             $stmt->execute([$id]);

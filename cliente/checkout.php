@@ -92,7 +92,7 @@ try {
                                     t.estado AS tienda_estado
                              FROM productos p
                              JOIN tiendas t ON t.id = p.tienda_id
-                             WHERE p.id = ? FOR UPDATE'
+                             WHERE p.id = ? FOR UPDATE OF p'
                         );
                         $stmt->execute([(int) $item['id']]);
                         $producto = $stmt->fetch();
@@ -142,7 +142,7 @@ try {
                         $telefono,
                         $notas,
                     ]);
-                    $pedidoId = (int) $pdo->lastInsertId();
+                    $pedidoId = (int) $pdo->lastInsertId('pedidos_id_seq');
 
                     // 2) Detalle y descuento de stock.
                     foreach ($lineas as $linea) {

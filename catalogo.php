@@ -112,7 +112,7 @@ try {
                    {$exprCodigo} AS plan_codigo,
                    (SELECT MAX(pr.descuento) FROM promociones pr
                     WHERE pr.tienda_id = t.id AND pr.activo = 1
-                      AND CURDATE() BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
+                      AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
             FROM productos p
             JOIN tiendas t ON t.id = p.tienda_id
             LEFT JOIN planes pl ON pl.id = t.plan_id
@@ -121,7 +121,7 @@ try {
     $parametros = [];
 
     if ($q !== '') {
-        $sql .= ' AND (p.nombre LIKE ? OR p.descripcion LIKE ? OR t.nombre_comercial LIKE ? OR c.nombre LIKE ?)';
+        $sql .= ' AND (p.nombre ILIKE ? OR p.descripcion ILIKE ? OR t.nombre_comercial ILIKE ? OR c.nombre ILIKE ?)';
         $termino = '%' . $q . '%';
         array_push($parametros, $termino, $termino, $termino, $termino);
     }
@@ -149,7 +149,7 @@ try {
         $sql .= " AND EXISTS (
                       SELECT 1 FROM promociones prf
                       WHERE prf.tienda_id = t.id AND prf.activo = 1
-                        AND CURDATE() BETWEEN prf.fecha_inicio AND prf.fecha_fin
+                        AND CURRENT_DATE BETWEEN prf.fecha_inicio AND prf.fecha_fin
                   )";
     }
     if ($soloDisponibles) {
@@ -170,7 +170,7 @@ try {
             $sql .= ' ORDER BY p.nombre ASC';
             break;
         default:
-            $sql .= ' ORDER BY prioridad_plan DESC, MD5(CONCAT(p.id, CURDATE())) ASC';
+            $sql .= ' ORDER BY prioridad_plan DESC, MD5(CONCAT(p.id, CURRENT_DATE)) ASC';
             break;
     }
 

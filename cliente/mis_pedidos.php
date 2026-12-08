@@ -67,9 +67,9 @@ try {
                 $stmt = $pdo->prepare(
                     'INSERT INTO calificaciones (cliente_id, tienda_id, puntuacion, comentario)
                      VALUES (?, ?, ?, ?)
-                     ON DUPLICATE KEY UPDATE
-                        puntuacion = VALUES(puntuacion),
-                        comentario = VALUES(comentario),
+                     ON CONFLICT (cliente_id, tienda_id) DO UPDATE SET
+                        puntuacion = EXCLUDED.puntuacion,
+                        comentario = EXCLUDED.comentario,
                         fecha = NOW()'
                 );
                 $stmt->execute([(int) $usuario['id'], $tiendaId, $puntuacion, $comentario]);

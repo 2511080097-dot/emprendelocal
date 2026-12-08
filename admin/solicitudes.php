@@ -73,7 +73,7 @@ try {
         $sql .= ' WHERE s.estado = ?';
         $params[] = $filtroEstado;
     }
-    $sql .= " ORDER BY FIELD(s.estado, 'enviada', 'en_revision', 'rechazada', 'aprobada'), s.fecha_envio DESC";
+    $sql .= " ORDER BY CASE s.estado WHEN 'enviada' THEN 1 WHEN 'en_revision' THEN 2 WHEN 'rechazada' THEN 3 WHEN 'aprobada' THEN 4 ELSE 5 END, s.fecha_envio DESC";
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);

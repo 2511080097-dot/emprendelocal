@@ -198,7 +198,7 @@ try {
             $ins->execute([$nombre, $correo, $googleId]);
 
             $usuario = [
-                'id'     => (int) $pdo->lastInsertId(),
+                'id'     => (int) $pdo->lastInsertId('usuarios_id_seq'),
                 'nombre' => $nombre,
                 'correo' => $correo,
                 'rol'    => 'cliente',

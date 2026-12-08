@@ -57,7 +57,7 @@ try {
          FROM tiendas t
          LEFT JOIN planes pl ON pl.id = t.plan_id
          WHERE t.estado = 'activa'
-         ORDER BY prioridad_plan DESC, MD5(CONCAT(t.id, CURDATE())) ASC"
+         ORDER BY prioridad_plan DESC, MD5(CONCAT(t.id, CURRENT_DATE)) ASC"
     )->fetchAll();
 
     foreach ($todasTiendas as $td) {
@@ -79,13 +79,13 @@ try {
                 {$exprCodigo} AS plan_codigo,
                 (SELECT MAX(pr.descuento) FROM promociones pr
                  WHERE pr.tienda_id = t.id AND pr.activo = 1
-                   AND CURDATE() BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
+                   AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
          FROM productos p
          JOIN tiendas t ON t.id = p.tienda_id
          LEFT JOIN planes pl ON pl.id = t.plan_id
          JOIN categorias c ON c.id = p.categoria_id
          WHERE p.activo = 1 AND t.estado = 'activa'
-         ORDER BY prioridad_plan DESC, MD5(CONCAT(p.id, CURDATE())) ASC
+         ORDER BY prioridad_plan DESC, MD5(CONCAT(p.id, CURRENT_DATE)) ASC
          LIMIT 8"
     )->fetchAll();
 } catch (PDOException $e) {

@@ -85,12 +85,12 @@ try {
 
         if ((int) ($planActual['estadisticas'] ?? 0) === 1) {
             $stmt = $pdo->prepare(
-                "SELECT DATE_FORMAT(fecha, '%Y-%m') AS mes,
+                "SELECT to_char(fecha, 'YYYY-MM') AS mes,
                         COALESCE(SUM(total), 0) AS total_mes
                  FROM pedidos
                  WHERE tienda_id = ? AND estado <> 'cancelado'
-                   AND fecha >= DATE_SUB(CURDATE(), INTERVAL 6 MONTH)
-                 GROUP BY DATE_FORMAT(fecha, '%Y-%m')
+                   AND fecha >= (CURRENT_DATE - INTERVAL '6 months')
+                 GROUP BY to_char(fecha, 'YYYY-MM')
                  ORDER BY mes ASC"
             );
             $stmt->execute([$tiendaId]);

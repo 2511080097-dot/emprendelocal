@@ -2,7 +2,7 @@
 /**
  * conexion.php
  * ------------------------------------------------------------------
- * Crea y devuelve UNA sola conexión PDO a MySQL (patrón singleton
+ * Crea y devuelve UNA sola conexión PDO a PostgreSQL (Supabase) (patrón singleton
  * sencillo). PDO permite usar consultas preparadas, que evitan
  * inyección SQL.
  *
@@ -27,19 +27,20 @@ function getConexion(): PDO
 
     if ($pdo === null) {
         // DSN: cadena con el motor, servidor, puerto, base y codificación.
-        $dsn = 'mysql:host=' . DB_HOST
+        $dsn = 'pgsql:host=' . DB_HOST
              . ';port=' . DB_PORT
              . ';dbname=' . DB_NAME
-             . ';charset=' . DB_CHARSET;
+             . ';sslmode=' . DB_SSLMODE;
 
         // Opciones recomendadas de PDO:
         // - ERRMODE_EXCEPTION: los errores se lanzan como excepciones.
         // - FETCH_ASSOC: los resultados llegan como arreglos asociativos.
-        // - EMULATE_PREPARES=false: consultas preparadas reales en MySQL.
+        // - EMULATE_PREPARES=false: consultas preparadas reales (el pooler en modo
+        //   transacción, puerto 6543, no las soporta; por eso se emulan ahí).
         $opciones = [
             PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
+            PDO::ATTR_EMULATE_PREPARES   => (DB_PORT === '6543'),
         ];
 
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $opciones);

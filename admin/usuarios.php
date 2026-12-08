@@ -25,7 +25,7 @@ try {
     $parametros = [];
 
     if ($busqueda !== '') {
-        $sql .= ' AND (nombre LIKE ? OR correo LIKE ?)';
+        $sql .= ' AND (nombre ILIKE ? OR correo ILIKE ?)';
         $parametros[] = '%' . $busqueda . '%';
         $parametros[] = '%' . $busqueda . '%';
     }

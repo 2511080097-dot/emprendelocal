@@ -14,8 +14,8 @@ try {
     $pdo = getConexion();
     $resumen = $pdo->query(
         "SELECT
-            SUM(CASE WHEN activo = 1 AND CURDATE() BETWEEN fecha_inicio AND fecha_fin THEN 1 ELSE 0 END) AS vigentes,
-            SUM(CASE WHEN activo = 1 AND CURDATE() < fecha_inicio THEN 1 ELSE 0 END) AS programadas,
+            SUM(CASE WHEN activo = 1 AND CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin THEN 1 ELSE 0 END) AS vigentes,
+            SUM(CASE WHEN activo = 1 AND CURRENT_DATE < fecha_inicio THEN 1 ELSE 0 END) AS programadas,
             SUM(CASE WHEN activo = 0 THEN 1 ELSE 0 END) AS inactivas
          FROM promociones"
     )->fetch();
@@ -25,8 +25,8 @@ try {
                 t.nombre_comercial AS tienda,
                 CASE
                     WHEN pr.activo = 0 THEN 'inactiva'
-                    WHEN CURDATE() < pr.fecha_inicio THEN 'programada'
-                    WHEN CURDATE() > pr.fecha_fin THEN 'vencida'
+                    WHEN CURRENT_DATE < pr.fecha_inicio THEN 'programada'
+                    WHEN CURRENT_DATE > pr.fecha_fin THEN 'vencida'
                     ELSE 'vigente'
                 END AS estado
          FROM promociones pr

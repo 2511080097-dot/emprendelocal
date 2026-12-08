@@ -249,12 +249,12 @@ function verificar_vencimiento_planes(PDO $pdo): void
         $pdo->exec(
             "UPDATE suscripciones
              SET estado = 'vencida'
-             WHERE estado = 'activa' AND fecha_fin < CURDATE()"
+             WHERE estado = 'activa' AND fecha_fin < CURRENT_DATE"
         );
         $pdo->exec(
             "UPDATE tiendas
              SET plan_id = 1, plan_inicio = NULL, plan_fin = NULL
-             WHERE plan_id <> 1 AND plan_fin IS NOT NULL AND plan_fin < CURDATE()"
+             WHERE plan_id <> 1 AND plan_fin IS NOT NULL AND plan_fin < CURRENT_DATE"
         );
     } catch (PDOException $e) {
         // Silencioso si las tablas de planes aún no existen.
@@ -293,7 +293,7 @@ function sql_prioridad_plan(string $aliasTienda = 't', string $aliasPlan = 'pl')
 {
     return "CASE
                 WHEN {$aliasPlan}.codigo IS NULL OR {$aliasPlan}.codigo = 'gratis' THEN 0
-                WHEN {$aliasTienda}.plan_fin IS NULL OR {$aliasTienda}.plan_fin >= CURDATE() THEN {$aliasPlan}.prioridad
+                WHEN {$aliasTienda}.plan_fin IS NULL OR {$aliasTienda}.plan_fin >= CURRENT_DATE THEN {$aliasPlan}.prioridad
                 ELSE 0
             END";
 }
@@ -305,7 +305,7 @@ function sql_codigo_plan(string $aliasTienda = 't', string $aliasPlan = 'pl'): s
 {
     return "CASE
                 WHEN {$aliasPlan}.codigo IS NULL OR {$aliasPlan}.codigo = 'gratis' THEN 'gratis'
-                WHEN {$aliasTienda}.plan_fin IS NULL OR {$aliasTienda}.plan_fin >= CURDATE() THEN {$aliasPlan}.codigo
+                WHEN {$aliasTienda}.plan_fin IS NULL OR {$aliasTienda}.plan_fin >= CURRENT_DATE THEN {$aliasPlan}.codigo
                 ELSE 'gratis'
             END";
 }
