@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.4"
+    }
+  },
+  "routes": [
+    {
+      "src": "/config/(.*)",
+      "status": 403,
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "/includes/(.*)",
+      "status": 403,
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "/docs/(.*)",
+      "status": 403,
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "/(\\.htaccess|\\.gitignore|README\\.md|vercel\\.json)",
+      "status": 404,
+      "dest": "/api/index.php"
+    },
+    {
+      "src": "/assets/(.*)",
+      "dest": "/assets/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/api/index.php"
+    }
+  ]
+}

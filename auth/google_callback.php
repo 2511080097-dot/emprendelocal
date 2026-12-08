@@ -43,14 +43,6 @@ if (!is_string($codigo) || trim($codigo) === '') {
 }
 
 try {
-    $rutaConfig = __DIR__ . '/../config/google.php';
-    if (!is_file($rutaConfig)) {
-        throw new RuntimeException(
-            'Copia config/google.example.php como config/google.php y completa tus credenciales.'
-        );
-    }
-    require_once $rutaConfig;
-
     $clientId = defined('GOOGLE_CLIENT_ID') ? trim((string) GOOGLE_CLIENT_ID) : '';
     $clientSecret = defined('GOOGLE_CLIENT_SECRET') ? trim((string) GOOGLE_CLIENT_SECRET) : '';
     $redirectUri = defined('GOOGLE_REDIRECT_URI') ? trim((string) GOOGLE_REDIRECT_URI) : '';
@@ -58,7 +50,7 @@ try {
     if ($clientId === '' || $clientSecret === '' || $redirectUri === ''
         || str_starts_with($clientId, 'TU_') || str_starts_with($clientSecret, 'TU_')) {
         throw new RuntimeException(
-            'El acceso con Google aún no está configurado. Completa config/google.php.'
+            'El acceso con Google aún no está configurado. Configura las variables de entorno o config/google.php.'
         );
     }
 

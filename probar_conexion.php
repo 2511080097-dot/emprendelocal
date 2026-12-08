@@ -10,7 +10,7 @@
  * ------------------------------------------------------------------
  */
 
-require_once __DIR__ . '/config/config.php';
+require_once __DIR__ . '/config/bootstrap.php';
 
 $ok = false;
 $mensaje = '';

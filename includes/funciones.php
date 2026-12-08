@@ -7,7 +7,8 @@
  * ------------------------------------------------------------------
  */
 
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/bootstrap.php';
+require_once __DIR__ . '/session_pg.php';
 
 /**
  * Escapa un texto antes de mostrarlo en HTML.
@@ -41,8 +42,18 @@ function formatear_precio(float $monto): string
  */
 function url_imagen(?string $archivo): string
 {
-    if (!empty($archivo) && file_exists(RUTA_UPLOADS . '/' . $archivo)) {
+    if (empty($archivo)) {
+        return BASE_URL . '/assets/img/placeholder.svg';
+    }
+    if (str_starts_with($archivo, 'http://') || str_starts_with($archivo, 'https://')) {
+        return $archivo;
+    }
+    if (is_file(RUTA_UPLOADS . '/' . $archivo)) {
         return URL_UPLOADS . '/' . rawurlencode($archivo);
+    }
+    if (defined('SUPABASE_URL') && SUPABASE_URL !== '') {
+        return SUPABASE_URL . '/storage/v1/object/public/'
+            . rawurlencode(SUPABASE_STORAGE_BUCKET) . '/' . rawurlencode($archivo);
     }
     return BASE_URL . '/assets/img/placeholder.svg';
 }
@@ -318,9 +329,7 @@ function registrar_visita_tienda(PDO $pdo, int $tiendaId): void
     if ($tiendaId <= 0) {
         return;
     }
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+    iniciar_sesion_segura();
     if (!isset($_SESSION['tiendas_visitadas']) || !is_array($_SESSION['tiendas_visitadas'])) {
         $_SESSION['tiendas_visitadas'] = [];
     }
@@ -576,10 +585,62 @@ function subir_imagen(array $archivo, string $prefijo = 'img'): ?string
     }
 
     $extension = $permitidos[$info[2]];
+    $mimes = [
+        'jpg'  => 'image/jpeg',
+        'png'  => 'image/png',
+        'webp' => 'image/webp',
+    ];
     // Nombre único: prefijo + fecha + valor aleatorio.
     $nuevoNombre = $prefijo . '_' . date('YmdHis') . '_' . bin2hex(random_bytes(4)) . '.' . $extension;
 
-    // Creamos la carpeta de subidas si no existe.
+    // En Vercel (sistema de archivos de solo lectura) o cuando Supabase Storage está configurado:
+    if (defined('SUPABASE_URL') && SUPABASE_URL !== ''
+        && defined('SUPABASE_SERVICE_ROLE_KEY') && SUPABASE_SERVICE_ROLE_KEY !== '') {
+        $contenido = file_get_contents($archivo['tmp_name']);
+        if ($contenido === false) {
+            throw new RuntimeException('No se pudo leer el archivo temporal de la imagen.');
+        }
+
+        $urlObjeto = SUPABASE_URL . '/storage/v1/object/'
+            . rawurlencode(SUPABASE_STORAGE_BUCKET) . '/' . rawurlencode($nuevoNombre);
+
+        $ch = curl_init($urlObjeto);
+        if ($ch === false) {
+            throw new RuntimeException('No se pudo iniciar la subida de la imagen.');
+        }
+
+        curl_setopt_array($ch, [
+            CURLOPT_POST           => true,
+            CURLOPT_POSTFIELDS     => $contenido,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_HTTPHEADER     => [
+                'Authorization: Bearer ' . SUPABASE_SERVICE_ROLE_KEY,
+                'apikey: ' . SUPABASE_SERVICE_ROLE_KEY,
+                'Content-Type: ' . $mimes[$extension],
+                'x-upsert: true',
+            ],
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT        => 25,
+        ]);
+
+        $respuesta = curl_exec($ch);
+        $codigoHttp = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($respuesta === false || $codigoHttp < 200 || $codigoHttp >= 300) {
+            throw new RuntimeException('No se pudo guardar la imagen en Supabase Storage.');
+        }
+
+        return $nuevoNombre;
+    }
+
+    if (function_exists('env_valor') && (env_valor('VERCEL') !== '' || env_valor('VERCEL_ENV') !== '')) {
+        throw new RuntimeException(
+            'La subida de imágenes en producción requiere configurar SUPABASE_URL y SUPABASE_SERVICE_ROLE_KEY.'
+        );
+    }
+
+    // Creamos la carpeta de subidas si no existe (entorno local).
     if (!is_dir(RUTA_UPLOADS)) {
         mkdir(RUTA_UPLOADS, 0775, true);
     }
@@ -605,9 +666,7 @@ function subir_imagen(array $archivo, string $prefijo = 'img'): ?string
  */
 function carrito_detallado(PDO $pdo): array
 {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+    iniciar_sesion_segura();
 
     $carrito = $_SESSION['carrito'] ?? [];
     if (!is_array($carrito)) {
@@ -674,9 +733,7 @@ function carrito_detallado(PDO $pdo): array
  */
 function csrf_token(): string
 {
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+    iniciar_sesion_segura();
     if (empty($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
     }

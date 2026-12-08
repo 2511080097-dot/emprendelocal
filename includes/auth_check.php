@@ -13,13 +13,11 @@
  * ------------------------------------------------------------------
  */
 
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/bootstrap.php';
 require_once __DIR__ . '/../config/conexion.php';
 require_once __DIR__ . '/funciones.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+iniciar_sesion_segura();
 
 /**
  * Devuelve los datos del usuario logueado o null si no hay sesión.

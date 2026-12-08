@@ -6,9 +6,7 @@
 require_once __DIR__ . '/config/conexion.php';
 require_once __DIR__ . '/includes/funciones.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+iniciar_sesion_segura();
 
 $error = '';
 $detalle = ['items' => [], 'total' => 0.0, 'cantidad' => 0];

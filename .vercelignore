@@ -1,0 +1,11 @@
+.git
+.gitignore
+.htaccess
+.vscode
+.idea
+docs
+README.md
+config/config.php
+config/google.php
+config/config.example.php
+config/google.example.php

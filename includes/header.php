@@ -8,12 +8,10 @@
  * ------------------------------------------------------------------
  */
 
-require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/../config/bootstrap.php';
 require_once __DIR__ . '/funciones.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+iniciar_sesion_segura();
 
 evitar_cache_navegador();
 
