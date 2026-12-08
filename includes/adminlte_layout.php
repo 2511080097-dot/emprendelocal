@@ -103,6 +103,16 @@ function panel_adminlte_header(string $titulo, string $seccionActual, array $ext
 
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+        <script>
+            (function () {
+                try {
+                    var guardado = localStorage.getItem('emprendelocal_theme');
+                    var prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                    var tema = (guardado === 'dark' || guardado === 'light') ? guardado : (prefiereOscuro ? 'dark' : 'light');
+                    document.documentElement.setAttribute('data-bs-theme', tema);
+                } catch (e) {}
+            })();
+        </script>
         <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/panel.css">
         <?php foreach ($extraHead as $etiquetaHead): ?>
             <?php echo $etiquetaHead . "\n"; ?>
@@ -124,6 +134,16 @@ function panel_adminlte_header(string $titulo, string $seccionActual, array $ext
             </ul>
 
             <ul class="navbar-nav ml-auto align-items-center">
+                <li class="nav-item mr-2">
+                    <button type="button"
+                            class="btn btn-sm btn-panel-tema"
+                            data-tema-toggle
+                            aria-label="Cambiar a modo oscuro"
+                            aria-pressed="false"
+                            title="Cambiar entre modo claro y oscuro">
+                        <i class="fas fa-moon" aria-hidden="true" data-tema-icono="fa"></i>
+                    </button>
+                </li>
                 <li class="nav-item d-none d-md-inline-block mr-3">
                     <span class="panel-saludo-chip">
                         <i class="fas fa-hand-sparkles"></i>
@@ -238,6 +258,7 @@ function panel_adminlte_footer(string $extraScripts = ''): void
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+    <script src="<?php echo BASE_URL; ?>/assets/js/tema.js"></script>
     <?php echo $extraScripts; ?>
     </body>
     </html>

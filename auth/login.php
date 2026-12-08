@@ -220,9 +220,28 @@ $emprendedoresCollage = [
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                var guardado = localStorage.getItem('emprendelocal_theme');
+                var prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var tema = (guardado === 'dark' || guardado === 'light') ? guardado : (prefiereOscuro ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', tema);
+            } catch (e) {}
+        })();
+    </script>
     <link href="<?php echo BASE_URL; ?>/assets/css/auth.css" rel="stylesheet">
 </head>
 <body class="auth-body <?php echo $rolVista === 'admin' ? 'auth-body--admin' : ''; ?>">
+
+<button type="button"
+        class="btn auth-tema-toggle"
+        data-tema-toggle
+        aria-label="Cambiar a modo oscuro"
+        aria-pressed="false"
+        title="Cambiar entre modo claro y oscuro">
+    <i class="bi bi-moon-stars-fill" aria-hidden="true" data-tema-icono></i>
+</button>
 
 <div class="auth-card <?php echo $rolVista === 'admin' ? 'auth-card--admin' : ''; ?>">
     <div class="row g-0">
@@ -428,6 +447,7 @@ $emprendedoresCollage = [
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<?php echo BASE_URL; ?>/assets/js/tema.js"></script>
 <script>
 document.querySelectorAll('[data-toggle-pass]').forEach(function (btn) {
     btn.addEventListener('click', function () {

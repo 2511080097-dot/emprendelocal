@@ -50,6 +50,18 @@ $scriptActual = basename($_SERVER['SCRIPT_NAME'] ?? '');
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
+    <!-- Inicialización temprana del tema para evitar destellos al cargar -->
+    <script>
+        (function () {
+            try {
+                var guardado = localStorage.getItem('emprendelocal_theme');
+                var prefiereOscuro = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var tema = (guardado === 'dark' || guardado === 'light') ? guardado : (prefiereOscuro ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', tema);
+            } catch (e) {}
+        })();
+    </script>
+
     <!-- Sistema de diseño EmprendeLocal -->
     <link href="<?php echo BASE_URL; ?>/assets/css/estilos.css" rel="stylesheet">
 </head>
@@ -114,6 +126,18 @@ $scriptActual = basename($_SERVER['SCRIPT_NAME'] ?? '');
                             <span id="carrito-contador"
                                   class="badge rounded-pill badge-carrito-nav ms-1"><?php echo $cantidadCarrito; ?></span>
                         </a>
+                    </li>
+                    <li class="nav-item ms-lg-1 my-2 my-lg-0">
+                        <button type="button"
+                                class="btn btn-tema-toggle"
+                                id="btn-tema-toggle"
+                                data-tema-toggle
+                                aria-label="Cambiar a modo oscuro"
+                                aria-pressed="false"
+                                title="Cambiar entre modo claro y oscuro">
+                            <i class="bi bi-moon-stars-fill" aria-hidden="true" data-tema-icono></i>
+                            <span class="d-xxl-none ms-1 small fw-medium" data-tema-texto>Modo oscuro</span>
+                        </button>
                     </li>
 
                     <?php if ($usuarioSesion): ?>

@@ -81,7 +81,8 @@
 
 <!-- Bootstrap 5.3 JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<!-- JavaScript propio del proyecto -->
+<!-- Gestión de tema claro/oscuro y JavaScript propio del proyecto -->
+<script src="<?php echo BASE_URL; ?>/assets/js/tema.js"></script>
 <script src="<?php echo BASE_URL; ?>/assets/js/app.js"></script>
 </body>
 </html>

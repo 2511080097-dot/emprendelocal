@@ -316,3 +316,88 @@ h1, h2, h3, h4, .font-display {
         padding: 1.75rem 1.5rem;
     }
 }
+
+.auth-tema-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1050;
+    width: 42px;
+    height: 42px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--auth-navy);
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+.auth-tema-toggle:hover,
+.auth-tema-toggle:focus-visible {
+    transform: translateY(-1px);
+    background: #FFFFFF;
+    color: var(--auth-green);
+}
+
+[data-bs-theme="dark"] body.auth-body {
+    background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.12), transparent 45%),
+                radial-gradient(circle at bottom right, rgba(29, 78, 137, 0.18), transparent 50%),
+                #0B1120;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .auth-card {
+    background: #111827;
+    border-color: #263244;
+    color: #F1F5F9;
+    box-shadow: 0 28px 60px -15px rgba(2, 6, 23, 0.75);
+}
+
+[data-bs-theme="dark"] .auth-tema-toggle {
+    background: rgba(17, 24, 39, 0.92);
+    color: #F8FAFC;
+    border-color: #334155;
+}
+
+[data-bs-theme="dark"] .auth-tema-toggle:hover,
+[data-bs-theme="dark"] .auth-tema-toggle:focus-visible {
+    background: #1E293B;
+    color: #4ADE80;
+}
+
+[data-bs-theme="dark"] .auth-form-panel .text-dark {
+    color: #F1F5F9 !important;
+}
+
+[data-bs-theme="dark"] .auth-form-panel .text-muted {
+    color: #94A3B8 !important;
+}
+
+[data-bs-theme="dark"] .auth-form-panel .form-control,
+[data-bs-theme="dark"] .auth-form-panel .form-select,
+[data-bs-theme="dark"] .auth-form-panel .input-group-text {
+    background-color: #1E293B;
+    border-color: #334155;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .plan-selector-card {
+    border-color: #334155;
+    background: #1E293B;
+    color: #F1F5F9;
+}
+
+[data-bs-theme="dark"] .plan-selector-radio:checked + .plan-selector-card {
+    border-color: var(--auth-green-2);
+    background: rgba(22, 163, 74, 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
