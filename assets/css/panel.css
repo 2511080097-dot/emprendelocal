@@ -225,6 +225,12 @@ h1, h2, h3, h4, h5, h6,
     font-weight: 600;
 }
 
+.alert-success .btn-ir-panel-completo,
+.alert-success .btn-ir-panel-completo:hover,
+.alert-success .btn-ir-panel-completo:focus {
+    color: var(--el-navy) !important;
+}
+
 .btn-success {
     background: linear-gradient(135deg, var(--el-green) 0%, var(--el-green-2) 100%);
     border-color: var(--el-green);

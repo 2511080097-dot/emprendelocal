@@ -86,7 +86,7 @@ $scriptActual = basename($_SERVER['SCRIPT_NAME'] ?? '');
                 <form class="d-flex align-items-center buscador-nav my-3 my-lg-0 mx-lg-3 flex-grow-1 flex-lg-grow-0"
                       role="search" action="<?php echo BASE_URL; ?>/catalogo.php" method="get">
                     <input class="form-control form-control-sm" type="search" name="q"
-                           placeholder="Buscar productos o tiendas..."
+                           placeholder="Buscar"
                            value="<?php echo e($valorBusqueda); ?>"
                            aria-label="Buscar productos o tiendas">
                     <button class="btn btn-verde btn-sm btn-buscar-nav" type="submit" aria-label="Buscar">
@@ -120,7 +120,7 @@ $scriptActual = basename($_SERVER['SCRIPT_NAME'] ?? '');
                            href="<?php echo BASE_URL; ?>/vende.php">Registra tu tienda</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-animada <?php echo $scriptActual === 'carrito.php' ? 'active' : ''; ?>"
+                        <a class="nav-link nav-link-animada text-nowrap <?php echo $scriptActual === 'carrito.php' ? 'active' : ''; ?>"
                            href="<?php echo BASE_URL; ?>/carrito.php">
                             <i class="bi bi-cart3 me-1"></i>Carrito
                             <span id="carrito-contador"

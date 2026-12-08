@@ -198,7 +198,7 @@ $paso3Ok = in_array($estadoSol, ['aprobada', 'rechazada'], true);
                 <i class="fas fa-check-circle mr-2"></i>
                 <strong>¡Tu tienda fue aprobada!</strong> Ya tienes acceso completo a tu panel de emprendedor.
             </div>
-            <a href="<?php echo BASE_URL; ?>/emprendedor/dashboard.php" class="btn btn-light btn-sm font-weight-bold mt-2 mt-sm-0">
+            <a href="<?php echo BASE_URL; ?>/emprendedor/dashboard.php" class="btn btn-light btn-sm btn-ir-panel-completo font-weight-bold mt-2 mt-sm-0">
                 Ir a mi panel completo <i class="fas fa-arrow-right ml-1"></i>
             </a>
         </div>
