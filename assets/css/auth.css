@@ -372,6 +372,12 @@ h1, h2, h3, h4, .font-display {
     color: #F1F5F9 !important;
 }
 
+[data-bs-theme="dark"] .plan-selector-card .badge.bg-light {
+    background-color: #334155 !important;
+    border-color: #475569 !important;
+    color: #F1F5F9 !important;
+}
+
 [data-bs-theme="dark"] .auth-form-panel .text-muted {
     color: #94A3B8 !important;
 }

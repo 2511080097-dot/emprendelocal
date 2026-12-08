@@ -92,6 +92,18 @@ try {
     $error = 'No se pudo cargar el contenido. Revisa la conexión a la base de datos.';
 }
 
+$heroTiendas = array_slice($tiendasDestacadas, 0, 2);
+$heroOfertas = [];
+foreach ($productos as $producto) {
+    if ((float) ($producto['descuento_promo'] ?? 0) > 0) {
+        $heroOfertas[] = $producto;
+        if (count($heroOfertas) === 2) {
+            break;
+        }
+    }
+}
+$heroSlideCount = 1 + count($heroTiendas) + count($heroOfertas);
+
 $titulo_pagina = 'Inicio';
 require_once __DIR__ . '/includes/header.php';
 ?>
@@ -144,30 +156,113 @@ require_once __DIR__ . '/includes/header.php';
                 </div>
             </div>
 
-            <div class="col-lg-5 d-none d-lg-block">
-                <div class="hero-tarjeta-visual">
-                    <div class="d-flex align-items-center gap-3 mb-3">
-                        <img src="<?php echo BASE_URL; ?>/assets/img/brand/logo-icono.svg"
-                             alt="Símbolo EmprendeLocal" width="52" height="52">
-                        <div>
-                            <div class="fw-bold fs-5">Comercio con identidad</div>
-                            <div class="small text-light opacity-75">San Vicente · Imperial · Lunahuaná · Mala</div>
+            <div class="col-lg-5">
+                <div id="inicioHeroCarrusel"
+                     class="carousel slide hero-carrusel"
+                     data-bs-ride="carousel"
+                     data-bs-interval="6500"
+                     data-bs-pause="hover"
+                     data-bs-touch="true">
+                    <?php if ($heroSlideCount > 1): ?>
+                        <div class="carousel-indicators">
+                            <?php for ($i = 0; $i < $heroSlideCount; $i++): ?>
+                                <button type="button"
+                                        data-bs-target="#inicioHeroCarrusel"
+                                        data-bs-slide-to="<?php echo $i; ?>"
+                                        class="<?php echo $i === 0 ? 'active' : ''; ?>"
+                                        <?php echo $i === 0 ? 'aria-current="true"' : ''; ?>
+                                        aria-label="Panel <?php echo $i + 1; ?>"></button>
+                            <?php endfor; ?>
                         </div>
+                    <?php endif; ?>
+
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="hero-tarjeta-visual">
+                                <div class="d-flex align-items-center gap-3 mb-3">
+                                    <img src="<?php echo BASE_URL; ?>/assets/img/brand/logo-icono.svg"
+                                         alt="Símbolo EmprendeLocal" width="52" height="52">
+                                    <div>
+                                        <div class="fw-bold fs-5">Comercio con identidad</div>
+                                        <div class="small text-light opacity-75">San Vicente · Imperial · Lunahuaná · Mala</div>
+                                    </div>
+                                </div>
+                                <div class="d-grid gap-2 small">
+                                    <div class="p-3 rounded-3 hero-visual-detalle">
+                                        <i class="bi bi-bag-heart text-warning me-2"></i>
+                                        Trato directo con cada tienda de tu comunidad
+                                    </div>
+                                    <div class="p-3 rounded-3 hero-visual-detalle">
+                                        <i class="bi bi-truck text-info me-2"></i>
+                                        Elige recojo en tienda o delivery en tu zona
+                                    </div>
+                                    <div class="p-3 rounded-3 hero-visual-detalle">
+                                        <i class="bi bi-shield-check text-success me-2"></i>
+                                        Emprendimientos verificados por la plataforma
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <?php foreach ($heroTiendas as $heroTienda): ?>
+                            <div class="carousel-item">
+                                <article class="hero-carrusel-imagen">
+                                    <img class="hero-carrusel-foto"
+                                         src="<?php echo e(url_imagen($heroTienda['logo'] ?? null)); ?>"
+                                         alt="Imagen de <?php echo e($heroTienda['nombre_comercial']); ?>"
+                                         loading="lazy">
+                                    <div class="hero-carrusel-overlay">
+                                        <span class="hero-carrusel-etiqueta">
+                                            <i class="bi bi-stars me-1"></i>
+                                            <?php echo ($heroTienda['plan_codigo'] ?? '') === 'premium' ? 'Tienda Premium' : 'Tienda destacada'; ?>
+                                        </span>
+                                        <h2><?php echo e($heroTienda['nombre_comercial']); ?></h2>
+                                        <p><?php echo e(mb_strimwidth($heroTienda['descripcion'] ?? '', 0, 110, '...')); ?></p>
+                                        <a class="btn btn-light btn-sm align-self-start"
+                                           href="<?php echo BASE_URL; ?>/tienda.php?id=<?php echo (int) $heroTienda['id']; ?>">
+                                            Conocer tienda <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </article>
+                            </div>
+                        <?php endforeach; ?>
+
+                        <?php foreach ($heroOfertas as $heroOferta): ?>
+                            <div class="carousel-item">
+                                <article class="hero-carrusel-imagen">
+                                    <img class="hero-carrusel-foto"
+                                         src="<?php echo e(url_imagen($heroOferta['foto'] ?? null)); ?>"
+                                         alt="<?php echo e($heroOferta['nombre']); ?>"
+                                         loading="lazy">
+                                    <div class="hero-carrusel-overlay">
+                                        <span class="hero-carrusel-etiqueta">
+                                            <i class="bi bi-tag-fill me-1"></i>
+                                            Oferta activa · -<?php echo (int) round((float) $heroOferta['descuento_promo']); ?>%
+                                        </span>
+                                        <h2><?php echo e($heroOferta['nombre']); ?></h2>
+                                        <p>Disponible en <?php echo e($heroOferta['nombre_comercial']); ?></p>
+                                        <a class="btn btn-light btn-sm align-self-start"
+                                           href="<?php echo BASE_URL; ?>/ofertas.php">
+                                            Ver ofertas <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </article>
+                            </div>
+                        <?php endforeach; ?>
                     </div>
-                    <div class="d-grid gap-2 small">
-                        <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.1);">
-                            <i class="bi bi-bag-heart text-warning me-2"></i>
-                            Trato directo con cada tienda de tu comunidad
-                        </div>
-                        <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.1);">
-                            <i class="bi bi-truck text-info me-2"></i>
-                            Elige recojo en tienda o delivery en tu zona
-                        </div>
-                        <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.1);">
-                            <i class="bi bi-shield-check text-success me-2"></i>
-                            Emprendimientos verificados por la plataforma
-                        </div>
-                    </div>
+
+                    <?php if ($heroSlideCount > 1): ?>
+                        <button class="carousel-control-prev" type="button"
+                                data-bs-target="#inicioHeroCarrusel" data-bs-slide="prev"
+                                aria-label="Panel anterior">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button"
+                                data-bs-target="#inicioHeroCarrusel" data-bs-slide="next"
+                                aria-label="Panel siguiente">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        </button>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

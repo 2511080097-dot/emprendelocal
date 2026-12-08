@@ -12,8 +12,10 @@ $promedioTienda = isset($tienda['promedio']) && $tienda['promedio'] !== null
     : null;
 $planCodigo = $tienda['plan_codigo'] ?? 'gratis';
 $esPremium = ($planCodigo === 'premium');
+$esImpulso = ($planCodigo === 'impulso');
+$clasePlan = $esPremium ? 'tarjeta-tienda--premium' : ($esImpulso ? 'tarjeta-tienda--impulso' : 'tarjeta-tienda--gratis');
 ?>
-<article class="card tarjeta-tienda h-100 reveal <?php echo $esPremium ? 'tarjeta-tienda--premium' : ''; ?>">
+<article class="card tarjeta-tienda h-100 reveal <?php echo $clasePlan; ?>">
     <div class="card-body d-flex flex-column p-4">
         <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
             <div class="d-flex align-items-center gap-3">
