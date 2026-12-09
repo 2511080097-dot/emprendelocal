@@ -1392,6 +1392,11 @@ a {
     color: var(--texto);
 }
 
+[data-bs-theme="dark"] .categoria-card:hover,
+[data-bs-theme="dark"] .categoria-card:focus-visible {
+    color: var(--texto);
+}
+
 [data-bs-theme="dark"] .hero-buscador {
     background: var(--superficie);
     border: 1px solid var(--borde);
