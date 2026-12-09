@@ -124,7 +124,7 @@ if (!defined('SUPABASE_SERVICE_ROLE_KEY')) {
     define('SUPABASE_SERVICE_ROLE_KEY', env_valor('SUPABASE_SERVICE_ROLE_KEY'));
 }
 if (!defined('SUPABASE_STORAGE_BUCKET')) {
-    define('SUPABASE_STORAGE_BUCKET', env_valor('SUPABASE_STORAGE_BUCKET', 'uploads'));
+    define('SUPABASE_STORAGE_BUCKET', env_valor('SUPABASE_STORAGE_BUCKET', 'productos'));
 }
 
 // --- Sesiones ---
