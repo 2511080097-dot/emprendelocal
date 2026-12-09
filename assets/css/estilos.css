@@ -738,6 +738,85 @@ a {
     background: var(--superficie-suave);
 }
 
+.tarjeta-producto-imagen {
+    display: block;
+}
+
+.producto-detalle-imagen {
+    min-height: 320px;
+    background: var(--superficie-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.producto-detalle-imagen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 320px;
+    max-height: 560px;
+    object-fit: contain;
+}
+
+.producto-detalle-logo-tienda {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--superficie-suave);
+    border: 1px solid var(--borde);
+}
+
+.producto-resena-estrellas {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 0.2rem;
+}
+
+.producto-resena-estrellas label {
+    color: #94A3B8;
+    cursor: pointer;
+    font-size: 1.6rem;
+    line-height: 1;
+    transition: color 160ms ease, transform 160ms ease;
+}
+
+.producto-resena-estrellas label:hover,
+.producto-resena-estrellas label:hover ~ label,
+.producto-resena-estrellas input:checked ~ label {
+    color: #F59E0B;
+}
+
+.producto-resena-estrellas label:hover {
+    transform: scale(1.12);
+}
+
+.producto-resena-estrellas input:focus-visible + label {
+    outline: 2px solid var(--verde-brillante);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+.producto-resena-item {
+    border-bottom: 1px solid var(--borde);
+    padding-bottom: 1rem;
+}
+
+.producto-resena-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+    .producto-detalle-imagen,
+    .producto-detalle-imagen img {
+        min-height: 260px;
+        max-height: 380px;
+    }
+}
+
 .tarjeta-producto .foto {
     height: 196px;
     width: 100%;
@@ -1490,8 +1569,18 @@ a {
     color: var(--texto) !important;
 }
 
+[data-bs-theme="dark"] .link-dark:hover,
+[data-bs-theme="dark"] .link-dark:focus {
+    color: var(--texto) !important;
+}
+
 [data-bs-theme="dark"] .link-secondary {
     color: var(--texto-secundario) !important;
+}
+
+[data-bs-theme="dark"] .link-secondary:hover,
+[data-bs-theme="dark"] .link-secondary:focus {
+    color: #E2E8F0 !important;
 }
 
 [data-bs-theme="dark"] .border,

@@ -325,6 +325,12 @@ h1, h2, h3, h4, h5, h6,
     color: #F1F5F9;
 }
 
+[data-bs-theme="dark"] .list-group-item {
+    background-color: #111827;
+    border-color: #263244;
+    color: #F1F5F9;
+}
+
 [data-bs-theme="dark"] .card-header,
 [data-bs-theme="dark"] .card-footer,
 [data-bs-theme="dark"] .modal-header,
@@ -356,6 +362,13 @@ h1, h2, h3, h4, h5, h6,
 
 [data-bs-theme="dark"] .text-muted {
     color: #94A3B8 !important;
+}
+
+[data-bs-theme="dark"] .link-dark:hover,
+[data-bs-theme="dark"] .link-dark:focus,
+[data-bs-theme="dark"] .link-secondary:hover,
+[data-bs-theme="dark"] .link-secondary:focus {
+    color: #F1F5F9 !important;
 }
 
 [data-bs-theme="dark"] .bg-white,

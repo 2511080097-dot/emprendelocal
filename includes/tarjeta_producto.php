@@ -24,10 +24,14 @@ if ($stockActual <= 0) {
 ?>
 <article class="card tarjeta-producto h-100 reveal">
     <div class="tarjeta-producto-media">
-        <img src="<?php echo e(url_imagen($producto['foto'] ?? null)); ?>"
-             class="card-img-top foto"
-             alt="<?php echo e($producto['nombre']); ?>"
-             loading="lazy">
+        <a class="tarjeta-producto-imagen"
+           href="<?php echo BASE_URL; ?>/producto.php?id=<?php echo (int) $producto['id']; ?>"
+           aria-label="Ver detalles y reseñas de <?php echo e($producto['nombre']); ?>">
+            <img src="<?php echo e(url_imagen($producto['foto'] ?? null)); ?>"
+                 class="card-img-top foto"
+                 alt="<?php echo e($producto['nombre']); ?>"
+                 loading="lazy">
+        </a>
 
         <div class="tarjeta-badges-flotantes">
             <div>
@@ -54,7 +58,16 @@ if ($stockActual <= 0) {
             <?php echo e($nombreCategoria); ?>
         </span>
 
-        <h3 class="h6 fw-bold mb-1 text-dark"><?php echo e($producto['nombre']); ?></h3>
+        <h3 class="h6 fw-bold mb-1">
+            <a class="link-dark text-decoration-none"
+               href="<?php echo BASE_URL; ?>/producto.php?id=<?php echo (int) $producto['id']; ?>">
+                <?php echo e($producto['nombre']); ?>
+            </a>
+        </h3>
+        <a class="small link-secondary text-decoration-none mb-2"
+           href="<?php echo BASE_URL; ?>/producto.php?id=<?php echo (int) $producto['id']; ?>">
+            Ver detalles y reseñas <i class="bi bi-arrow-up-right"></i>
+        </a>
 
         <?php if (!empty($producto['nombre_comercial'])): ?>
             <p class="small text-muted mb-3">
