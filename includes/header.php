@@ -108,10 +108,6 @@ $scriptActual = basename($_SERVER['SCRIPT_NAME'] ?? '');
                            href="<?php echo BASE_URL; ?>/categorias.php">Categorías</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link nav-link-animada <?php echo $scriptActual === 'ofertas.php' ? 'active' : ''; ?>"
-                           href="<?php echo BASE_URL; ?>/ofertas.php">Ofertas</a>
-                    </li>
-                    <li class="nav-item">
                         <a class="nav-link nav-link-animada text-nowrap <?php echo $scriptActual === 'sobre_nosotros.php' ? 'active' : ''; ?>"
                            href="<?php echo BASE_URL; ?>/sobre_nosotros.php">Sobre nosotros</a>
                     </li>

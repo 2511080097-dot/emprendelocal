@@ -77,9 +77,7 @@ try {
                 t.nombre_comercial, c.nombre AS categoria,
                 {$exprPrioridad} AS prioridad_plan,
                 {$exprCodigo} AS plan_codigo,
-                (SELECT MAX(pr.descuento) FROM promociones pr
-                 WHERE pr.tienda_id = t.id AND pr.activo = 1
-                   AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
+                p.descuento
          FROM productos p
          JOIN tiendas t ON t.id = p.tienda_id
          LEFT JOIN planes pl ON pl.id = t.plan_id
@@ -106,7 +104,7 @@ foreach ($heroTiendas as $indice => $heroTienda) {
 
 $heroOfertas = [];
 foreach ($productos as $producto) {
-    if ((float) ($producto['descuento_promo'] ?? 0) > 0) {
+    if ((float) ($producto['descuento'] ?? 0) > 0) {
         $heroOfertas[] = $producto;
         if (count($heroOfertas) === 2) {
             break;
@@ -258,12 +256,12 @@ require_once __DIR__ . '/includes/header.php';
                             <div class="hero-slide-contenido">
                                 <span class="hero-carrusel-etiqueta">
                                     <i class="bi bi-tag-fill me-1"></i>
-                                    Oferta activa · -<?php echo (int) round((float) $heroOferta['descuento_promo']); ?>%
+                                    Descuento · -<?php echo (int) round((float) $heroOferta['descuento']); ?>%
                                 </span>
                                 <h2><?php echo e($heroOferta['nombre']); ?></h2>
                                 <p>Disponible en <?php echo e($heroOferta['nombre_comercial']); ?></p>
-                                <a class="btn btn-light" href="<?php echo BASE_URL; ?>/ofertas.php">
-                                    Ver ofertas <i class="bi bi-arrow-right ms-1"></i>
+                                <a class="btn btn-light" href="<?php echo BASE_URL; ?>/catalogo.php?descuento=1">
+                                    Ver descuentos <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
                             </div>
                         </div>

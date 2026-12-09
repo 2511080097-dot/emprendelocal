@@ -70,9 +70,7 @@ try {
                         t.nombre_comercial, t.distrito, c.nombre AS categoria,
                         {$exprPrioridad} AS prioridad_plan,
                         {$exprCodigo} AS plan_codigo,
-                        (SELECT MAX(pr.descuento) FROM promociones pr
-                         WHERE pr.tienda_id = t.id AND pr.activo = 1
-                           AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
+                        p.descuento
                  FROM productos p
                  JOIN tiendas t ON t.id = p.tienda_id
                  LEFT JOIN planes pl ON pl.id = t.plan_id

@@ -110,9 +110,7 @@ try {
                    t.nombre_comercial, t.distrito, c.nombre AS categoria,
                    {$exprPrioridad} AS prioridad_plan,
                    {$exprCodigo} AS plan_codigo,
-                   (SELECT MAX(pr.descuento) FROM promociones pr
-                    WHERE pr.tienda_id = t.id AND pr.activo = 1
-                      AND CURRENT_DATE BETWEEN pr.fecha_inicio AND pr.fecha_fin) AS descuento_promo
+                   p.descuento
             FROM productos p
             JOIN tiendas t ON t.id = p.tienda_id
             LEFT JOIN planes pl ON pl.id = t.plan_id
@@ -146,11 +144,7 @@ try {
         $parametros[] = $maxPrecio;
     }
     if ($soloDescuento) {
-        $sql .= " AND EXISTS (
-                      SELECT 1 FROM promociones prf
-                      WHERE prf.tienda_id = t.id AND prf.activo = 1
-                        AND CURRENT_DATE BETWEEN prf.fecha_inicio AND prf.fecha_fin
-                  )";
+        $sql .= ' AND p.descuento > 0';
     }
     if ($soloDisponibles) {
         $sql .= ' AND p.stock > 0';
@@ -293,7 +287,7 @@ require_once __DIR__ . '/includes/header.php';
                         <input class="form-check-input" type="checkbox" id="catalogoDescuento"
                                name="descuento" value="1" <?php echo $soloDescuento ? 'checked' : ''; ?>>
                         <label class="form-check-label small" for="catalogoDescuento">
-                            Solo productos de tiendas con promociones vigentes
+                            Solo productos con descuento
                         </label>
                     </div>
                     <div class="form-check mb-3">

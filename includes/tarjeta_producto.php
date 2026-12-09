@@ -10,7 +10,11 @@
 $nombreCategoria = $producto['categoria'] ?? 'Producto';
 $stockActual = (int) ($producto['stock'] ?? 0);
 $planCodigo = $producto['plan_codigo'] ?? 'gratis';
-$descuentoPromo = isset($producto['descuento_promo']) ? (float) $producto['descuento_promo'] : 0.0;
+$descuentoProducto = (float) ($producto['descuento'] ?? 0);
+$precioOriginal = (float) ($producto['precio'] ?? 0);
+$precioConDescuento = $descuentoProducto > 0
+    ? $precioOriginal * (1 - $descuentoProducto / 100)
+    : $precioOriginal;
 
 if ($stockActual <= 0) {
     $claseStock = 'text-bg-danger';
@@ -46,8 +50,8 @@ if ($stockActual <= 0) {
                 <?php endif; ?>
             </div>
             <div>
-                <?php if ($descuentoPromo > 0): ?>
-                    <span class="badge-oferta-pill">-<?php echo (int) round($descuentoPromo); ?>%</span>
+                <?php if ($descuentoProducto > 0): ?>
+                    <span class="badge-oferta-pill">-<?php echo (int) round($descuentoProducto); ?>%</span>
                 <?php endif; ?>
             </div>
         </div>
@@ -80,7 +84,16 @@ if ($stockActual <= 0) {
         <?php endif; ?>
 
         <div class="mt-auto d-flex justify-content-between align-items-center gap-2 pt-2 border-top">
-            <span class="precio"><?php echo formatear_precio((float) $producto['precio']); ?></span>
+            <?php if ($descuentoProducto > 0): ?>
+                <span>
+                    <span class="precio"><?php echo formatear_precio($precioConDescuento); ?></span>
+                    <span class="small text-muted text-decoration-line-through ms-1">
+                        <?php echo formatear_precio($precioOriginal); ?>
+                    </span>
+                </span>
+            <?php else: ?>
+                <span class="precio"><?php echo formatear_precio($precioOriginal); ?></span>
+            <?php endif; ?>
             <span class="badge rounded-pill <?php echo $claseStock; ?>"
                   data-stock-badge="<?php echo (int) $producto['id']; ?>">
                 <?php echo e($textoStock); ?>

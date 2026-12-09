@@ -88,7 +88,7 @@ try {
                         // FOR UPDATE bloquea la fila mientras dura la transacción,
                         // así nadie más puede descontar el mismo stock a la vez.
                         $stmt = $pdo->prepare(
-                            'SELECT p.id, p.nombre, p.precio, p.stock, p.activo,
+                            'SELECT p.id, p.nombre, p.precio, p.descuento, p.stock, p.activo,
                                     t.estado AS tienda_estado
                              FROM productos p
                              JOIN tiendas t ON t.id = p.tienda_id
@@ -114,7 +114,10 @@ try {
                             );
                         }
 
-                        $precio = (float) $producto['precio'];
+                        $descuento = (float) ($producto['descuento'] ?? 0);
+                        $precio = $descuento > 0
+                            ? (float) $producto['precio'] * (1 - $descuento / 100)
+                            : (float) $producto['precio'];
                         $subtotal = $precio * $cantidad;
                         $totalPedido += $subtotal;
 
@@ -131,7 +134,8 @@ try {
                     $stmt = $pdo->prepare(
                         "INSERT INTO pedidos
                             (cliente_id, tienda_id, estado, total, tipo_entrega, direccion, telefono, notas)
-                         VALUES (?, ?, 'pendiente', ?, ?, ?, ?, ?)"
+                         VALUES (?, ?, 'pendiente', ?, ?, ?, ?, ?)
+                         RETURNING id"
                     );
                     $stmt->execute([
                         (int) $usuario['id'],
@@ -142,7 +146,10 @@ try {
                         $telefono,
                         $notas,
                     ]);
-                    $pedidoId = (int) $pdo->lastInsertId('pedidos_id_seq');
+                    $pedidoId = (int) $stmt->fetchColumn();
+                    if ($pedidoId <= 0) {
+                        throw new RuntimeException('No se pudo obtener el identificador del pedido.');
+                    }
 
                     // 2) Detalle y descuento de stock.
                     foreach ($lineas as $linea) {

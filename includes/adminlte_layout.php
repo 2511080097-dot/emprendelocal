@@ -42,7 +42,6 @@ function panel_adminlte_header(string $titulo, string $seccionActual, array $ext
             ['tiendas', 'Tiendas', '/admin/tiendas.php', 'fa-store'],
             ['usuarios', 'Usuarios', '/admin/usuarios.php', 'fa-users'],
             ['calificaciones', 'Opiniones', '/admin/calificaciones.php', 'fa-star'],
-            ['promociones', 'Promociones', '/admin/promociones.php', 'fa-tags'],
         ];
     } elseif ($rol === 'emprendedor') {
         $rolTexto = 'Emprendedor';
@@ -62,6 +61,7 @@ function panel_adminlte_header(string $titulo, string $seccionActual, array $ext
                 ['dashboard', 'Resumen', '/emprendedor/dashboard.php', 'fa-tachometer-alt'],
                 ['productos', 'Productos', '/emprendedor/productos.php', 'fa-box-open'],
                 ['pedidos', 'Pedidos', '/emprendedor/pedidos.php', 'fa-receipt'],
+                ['opiniones', 'Opiniones', '/emprendedor/opiniones.php', 'fa-star'],
                 ['tienda', 'Mi tienda', '/emprendedor/tienda.php', 'fa-store'],
                 ['plan', 'Mi plan', '/emprendedor/plan.php', 'fa-crown'],
                 ['solicitud', 'Mi solicitud', '/emprendedor/solicitud.php', 'fa-clipboard-list'],

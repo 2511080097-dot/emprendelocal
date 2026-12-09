@@ -28,6 +28,7 @@ $datos = [
     'stock'        => '0',
     'categoria_id' => '',
     'activo'       => 1,
+    'descuento'    => 0,
     'foto'         => null,
 ];
 
@@ -39,6 +40,7 @@ $limiteAlcanzado = false;
 
 try {
     $pdo = getConexion();
+    $pdo->exec('ALTER TABLE productos ADD COLUMN IF NOT EXISTS descuento NUMERIC(5,2) NOT NULL DEFAULT 0');
     verificar_vencimiento_planes($pdo);
     $tienda = tienda_de_usuario($pdo, (int) $usuario['id']);
 
@@ -79,6 +81,7 @@ try {
                 'stock'        => $producto['stock'],
                 'categoria_id' => $producto['categoria_id'],
                 'activo'       => (int) $producto['activo'],
+                'descuento'    => (float) ($producto['descuento'] ?? 0),
                 'foto'         => $producto['foto'],
             ];
         }
@@ -98,6 +101,9 @@ try {
             $datos['stock']       = trim($_POST['stock'] ?? '');
             $datos['categoria_id'] = (int) ($_POST['categoria_id'] ?? 0);
             $datos['activo']      = isset($_POST['activo']) ? 1 : 0;
+            $datos['descuento']   = isset($_POST['descuento_activo'])
+                ? str_replace(',', '.', trim($_POST['descuento'] ?? ''))
+                : '0';
 
             // Validaciones.
             if (mb_strlen($datos['nombre']) < 3) {
@@ -127,6 +133,15 @@ try {
                 }
             }
 
+            $descuento = filter_var($datos['descuento'], FILTER_VALIDATE_FLOAT);
+            if (isset($_POST['descuento_activo'])) {
+                if ($descuento === false || $descuento < 1 || $descuento > 100) {
+                    $errores[] = 'El descuento debe estar entre 1% y 100%.';
+                }
+            } else {
+                $descuento = 0;
+            }
+
             if (empty($errores)) {
                 try {
                     // Si enviaron una foto nueva, la guardamos.
@@ -138,7 +153,7 @@ try {
                         $stmt = $pdo->prepare(
                             'UPDATE productos
                              SET nombre = ?, descripcion = ?, precio = ?, categoria_id = ?,
-                                 stock = ?, activo = ?, foto = ?
+                                 stock = ?, activo = ?, descuento = ?, foto = ?
                              WHERE id = ? AND tienda_id = ?'
                         );
                         $stmt->execute([
@@ -148,6 +163,7 @@ try {
                             $datos['categoria_id'],
                             $stock,
                             $datos['activo'],
+                            $descuento,
                             $fotoFinal,
                             $id,
                             $tiendaId,
@@ -157,8 +173,8 @@ try {
                     } else {
                         $stmt = $pdo->prepare(
                             'INSERT INTO productos
-                                (tienda_id, categoria_id, nombre, descripcion, precio, foto, stock, activo)
-                             VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+                                (tienda_id, categoria_id, nombre, descripcion, precio, foto, stock, activo, descuento)
+                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
                         );
                         $stmt->execute([
                             $tiendaId,
@@ -169,6 +185,7 @@ try {
                             $nuevaFoto,
                             $stock,
                             $datos['activo'],
+                            $descuento,
                         ]);
 
                         $_SESSION['mensaje'] = 'Producto creado.';
@@ -289,6 +306,42 @@ panel_adminlte_header($titulo_pagina, 'productos');
                         Producto activo (visible en el portal)
                     </label>
                 </div>
+
+                <div class="custom-control custom-checkbox mb-2">
+                    <input class="custom-control-input" type="checkbox" id="descuento_activo"
+                           name="descuento_activo" value="1"
+                           <?php echo (float) $datos['descuento'] > 0 ? 'checked' : ''; ?>>
+                    <label class="custom-control-label" for="descuento_activo">
+                        Este producto tiene descuento
+                    </label>
+                </div>
+                <div class="form-group" id="campo-descuento"
+                     <?php echo (float) $datos['descuento'] > 0 ? '' : 'style="display:none;"'; ?>>
+                    <label for="descuento">Porcentaje de descuento</label>
+                    <div class="input-group" style="max-width: 220px;">
+                        <input type="number" class="form-control" id="descuento" name="descuento"
+                               min="1" max="100" step="0.01"
+                               value="<?php echo e((float) $datos['descuento'] > 0 ? (string) $datos['descuento'] : ''); ?>"
+                               placeholder="Ej. 15">
+                        <div class="input-group-append">
+                            <span class="input-group-text">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    document.addEventListener('DOMContentLoaded', function () {
+                        var activo = document.getElementById('descuento_activo');
+                        var campo = document.getElementById('campo-descuento');
+                        var porcentaje = document.getElementById('descuento');
+                        function actualizarDescuento() {
+                            campo.style.display = activo.checked ? '' : 'none';
+                            porcentaje.required = activo.checked;
+                        }
+                        activo.addEventListener('change', actualizarDescuento);
+                        actualizarDescuento();
+                    });
+                </script>
 
                 <button type="submit" class="btn btn-success mr-1">
                     <i class="fas fa-save mr-1"></i> Guardar

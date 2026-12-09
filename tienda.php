@@ -11,7 +11,6 @@ $id = (int) ($_GET['id'] ?? 0);
 $error = '';
 $tienda = null;
 $productos = [];
-$promociones = [];
 $calificaciones = [];
 
 if ($id <= 0) {
@@ -47,7 +46,7 @@ if ($id <= 0) {
             registrar_visita_tienda($pdo, $id);
 
             $stmt = $pdo->prepare(
-                "SELECT p.id, p.tienda_id, p.nombre, p.precio, p.foto, p.stock,
+                "SELECT p.id, p.tienda_id, p.nombre, p.precio, p.descuento, p.foto, p.stock,
                         t.nombre_comercial, c.nombre AS categoria,
                         ? AS plan_codigo
                  FROM productos p
@@ -58,16 +57,6 @@ if ($id <= 0) {
             );
             $stmt->execute([$tienda['plan_codigo'], $id]);
             $productos = $stmt->fetchAll();
-
-            $stmt = $pdo->prepare(
-                "SELECT titulo, descuento, fecha_inicio, fecha_fin
-                 FROM promociones
-                 WHERE tienda_id = ? AND activo = 1
-                   AND CURRENT_DATE BETWEEN fecha_inicio AND fecha_fin
-                 ORDER BY descuento DESC"
-            );
-            $stmt->execute([$id]);
-            $promociones = $stmt->fetchAll();
 
             $stmt = $pdo->prepare(
                 "SELECT c.puntuacion, c.comentario, c.fecha, u.nombre AS cliente
@@ -154,31 +143,6 @@ require_once __DIR__ . '/includes/header.php';
             <?php endif; ?>
         </div>
 
-        <!-- Promociones vigentes -->
-        <?php if (!empty($promociones)): ?>
-            <div class="row g-3 mb-4">
-                <?php foreach ($promociones as $promo): ?>
-                    <div class="col-md-6">
-                        <div class="card card-moderna border-success border-opacity-25 bg-success-subtle">
-                            <div class="card-body d-flex justify-content-between align-items-center">
-                                <div>
-                                    <div class="fw-bold text-success-emphasis">
-                                        <i class="bi bi-megaphone me-1"></i><?php echo e($promo['titulo']); ?>
-                                    </div>
-                                    <div class="small text-muted">
-                                        Válida del <?php echo date('d/m/Y', strtotime($promo['fecha_inicio'])); ?>
-                                        al <?php echo date('d/m/Y', strtotime($promo['fecha_fin'])); ?>
-                                    </div>
-                                </div>
-                                <span class="badge-oferta-pill fs-5 px-3 py-2">
-                                    -<?php echo (int) round((float) $promo['descuento']); ?>%
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
 
         <!-- Productos -->
         <h2 class="h4 seccion-titulo mb-3">Catálogo de productos</h2>

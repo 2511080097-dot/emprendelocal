@@ -24,7 +24,7 @@
                     <a class="pie-social-btn" href="<?php echo BASE_URL; ?>/tiendas.php" aria-label="Tiendas locales" title="Tiendas">
                         <i class="bi bi-shop"></i>
                     </a>
-                    <a class="pie-social-btn" href="<?php echo BASE_URL; ?>/ofertas.php" aria-label="Ofertas vigentes" title="Ofertas">
+                    <a class="pie-social-btn" href="<?php echo BASE_URL; ?>/catalogo.php?descuento=1" aria-label="Productos con descuento" title="Descuentos">
                         <i class="bi bi-tags"></i>
                     </a>
                     <a class="pie-social-btn" href="<?php echo BASE_URL; ?>/vende.php" aria-label="Registra tu tienda" title="Registra tu tienda">
@@ -39,7 +39,7 @@
                     <li><a href="<?php echo BASE_URL; ?>/index.php">Inicio</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/tiendas.php">Tiendas</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/categorias.php">Categorías</a></li>
-                    <li><a href="<?php echo BASE_URL; ?>/ofertas.php">Ofertas</a></li>
+                    <li><a href="<?php echo BASE_URL; ?>/catalogo.php?descuento=1">Descuentos</a></li>
                     <li><a href="<?php echo BASE_URL; ?>/sobre_nosotros.php">Sobre nosotros</a></li>
                 </ul>
             </div>

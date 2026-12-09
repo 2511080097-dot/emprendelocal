@@ -44,6 +44,11 @@ function getConexion(): PDO
         ];
 
         $pdo = new PDO($dsn, DB_USER, DB_PASS, $opciones);
+        try {
+            $pdo->exec('ALTER TABLE productos ADD COLUMN IF NOT EXISTS descuento NUMERIC(5,2) NOT NULL DEFAULT 0');
+        } catch (PDOException $e) {
+            // El formulario volverá a comprobar el dato y mostrará el error correspondiente.
+        }
     }
 
     return $pdo;

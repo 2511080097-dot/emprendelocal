@@ -690,7 +690,7 @@ function carrito_detallado(PDO $pdo): array
     // Un marcador "?" por cada id para la consulta preparada.
     $marcadores = implode(',', array_fill(0, count($ids), '?'));
 
-    $sql = "SELECT p.id, p.nombre, p.precio, p.foto, p.stock, p.activo, p.tienda_id,
+    $sql = "SELECT p.id, p.nombre, p.precio, p.descuento, p.foto, p.stock, p.activo, p.tienda_id,
                    t.nombre_comercial AS tienda_nombre, t.estado AS tienda_estado,
                    c.nombre AS categoria
             FROM productos p
@@ -708,7 +708,10 @@ function carrito_detallado(PDO $pdo): array
             continue;
         }
 
-        $precio = (float) $p['precio'];
+        $descuento = (float) ($p['descuento'] ?? 0);
+        $precio = $descuento > 0
+            ? (float) $p['precio'] * (1 - $descuento / 100)
+            : (float) $p['precio'];
         $subtotal = $precio * $cantidad;
 
         $p['cantidad'] = $cantidad;

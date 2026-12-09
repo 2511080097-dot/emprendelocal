@@ -179,7 +179,23 @@ panel_adminlte_header('Mis productos', 'productos');
                                             </div>
                                         </div>
                                     </td>
-                                    <td><?php echo formatear_precio((float) $p['precio']); ?></td>
+                                    <td>
+                                        <?php
+                                        $descuentoLista = (float) ($p['descuento'] ?? 0);
+                                        $precioLista = (float) $p['precio'];
+                                        ?>
+                                        <?php if ($descuentoLista > 0): ?>
+                                            <span class="font-weight-bold text-success">
+                                                <?php echo formatear_precio($precioLista * (1 - $descuentoLista / 100)); ?>
+                                            </span>
+                                            <span class="badge badge-success ml-1">-<?php echo (int) round($descuentoLista); ?>%</span>
+                                            <div class="small text-muted text-decoration-line-through">
+                                                <?php echo formatear_precio($precioLista); ?>
+                                            </div>
+                                        <?php else: ?>
+                                            <?php echo formatear_precio($precioLista); ?>
+                                        <?php endif; ?>
+                                    </td>
                                     <td>
                                         <form method="post"
                                               action="<?php echo BASE_URL; ?>/emprendedor/productos.php"

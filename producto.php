@@ -43,7 +43,7 @@ if ($id === false || $id <= 0) {
     try {
         $pdo = getConexion();
         $stmt = $pdo->prepare(
-            "SELECT p.id, p.nombre, p.descripcion, p.precio, p.foto, p.stock,
+            "SELECT p.id, p.nombre, p.descripcion, p.precio, p.descuento, p.foto, p.stock,
                     c.nombre AS categoria,
                     t.id AS tienda_id, t.nombre_comercial, t.logo AS logo_tienda,
                     t.distrito, t.telefono, u.nombre AS emprendedor,
@@ -160,9 +160,28 @@ require_once __DIR__ . '/includes/header.php';
                                 (<?php echo (int) $producto['num_resenas']; ?> reseñas)
                             </a>
                         </div>
-                        <p class="h3 fw-bold text-success mb-3">
-                            <?php echo formatear_precio((float) $producto['precio']); ?>
-                        </p>
+                        <?php
+                        $descuentoDetalle = (float) ($producto['descuento'] ?? 0);
+                        $precioDetalle = (float) $producto['precio'];
+                        $precioDetalleOferta = $descuentoDetalle > 0
+                            ? $precioDetalle * (1 - $descuentoDetalle / 100)
+                            : $precioDetalle;
+                        ?>
+                        <?php if ($descuentoDetalle > 0): ?>
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <p class="h3 fw-bold text-success mb-0">
+                                    <?php echo formatear_precio($precioDetalleOferta); ?>
+                                </p>
+                                <span class="badge-oferta-pill">-<?php echo (int) round($descuentoDetalle); ?>%</span>
+                            </div>
+                            <p class="small text-muted text-decoration-line-through mb-3">
+                                Precio anterior: <?php echo formatear_precio($precioDetalle); ?>
+                            </p>
+                        <?php else: ?>
+                            <p class="h3 fw-bold text-success mb-3">
+                                <?php echo formatear_precio($precioDetalle); ?>
+                            </p>
+                        <?php endif; ?>
                         <p class="mb-4"><?php echo nl2br(e($producto['descripcion'] ?? 'Este producto no tiene descripción.')); ?></p>
 
                         <p class="mb-3">
