@@ -333,6 +333,10 @@ h1, h2, h3, h4, h5, h6,
     background-color: #111827;
 }
 
+[data-bs-theme="dark"] .card-title {
+    color: #F1F5F9;
+}
+
 [data-bs-theme="dark"] .table {
     color: #E2E8F0;
 }
