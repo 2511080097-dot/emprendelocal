@@ -64,9 +64,43 @@ require_once __DIR__ . '/includes/header.php';
     <div class="container position-relative">
         <span class="hero-chip"><i class="bi bi-people-fill"></i> El equipo de EmprendeLocal</span>
         <h1 class="mt-3 mb-2">Sobre nosotros</h1>
-        <p class="hero-subtitulo mb-0" style="max-width: 720px;">
-            Un espacio para conocer más acerca de las personas que lograron crear esta plataforma.
-        </p>
+    </div>
+</section>
+
+<section class="container pt-5 pb-2">
+    <div class="card card-moderna reveal">
+        <div class="card-body p-4 p-md-5">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <span class="badge rounded-pill bg-success-subtle text-success-emphasis px-3 py-2 mb-3">
+                        Nuestro propósito
+                    </span>
+                    <div class="sobre-proposito-icono mb-3" aria-hidden="true">
+                        <i class="bi bi-shop-window"></i>
+                    </div>
+                    <h2 class="h4 seccion-titulo mb-2">¿Qué es EmprendeLocal?</h2>
+                    <p class="text-muted mb-0">
+                        EmprendeLocal es un marketplace que reúne tiendas y productos de emprendedores de Cañete.
+                        Ayuda a las personas a descubrir negocios locales, conocer sus productos y encontrar ofertas
+                        en un solo lugar.
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis px-3 py-2 mb-3">
+                        La necesidad que atendemos
+                    </span>
+                    <div class="sobre-proposito-icono sobre-proposito-icono--necesidad mb-3" aria-hidden="true">
+                        <i class="bi bi-megaphone-fill"></i>
+                    </div>
+                    <h2 class="h4 seccion-titulo mb-2">Más visibilidad para los negocios locales</h2>
+                    <p class="text-muted mb-0">
+                        Muchos emprendimientos tienen dificultades para llegar a nuevos clientes y mostrar lo que ofrecen.
+                        La plataforma busca acercar a compradores y negocios de la provincia mediante un espacio digital
+                        común, sencillo de explorar.
+                    </p>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -180,12 +214,6 @@ require_once __DIR__ . '/includes/header.php';
         <?php endforeach; ?>
     </div>
 
-    <div class="portfolio-nota mt-5 reveal">
-        <i class="bi bi-info-circle-fill"></i>
-        <p class="mb-0">
-            Los espacios de perfil están preparados para incorporar los datos y fotografías reales de cada integrante.
-        </p>
-    </div>
 </section>
 
 <?php require_once __DIR__ . '/includes/footer.php'; ?>

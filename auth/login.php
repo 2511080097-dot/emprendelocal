@@ -162,7 +162,7 @@ $temas = [
         'badge_icono'   => 'bi-shop',
         'imagen'        => BASE_URL . '/assets/img/comunidad/login-emprendedor.jpg',
         'titular'       => '¡TUS IDEAS MERECEN LLEGAR MÁS LEJOS!',
-        'texto'         => 'Así como ellos, tú también puedes formar parte de esta comunidad.',
+        'texto'         => 'Conoce algunos negocios activos de la comunidad EmprendeLocal.',
         'frase'         => 'Impulsa tu negocio en toda la provincia de Cañete.',
         'mostrar_google'=> true,
         'registro_texto'=> '¿Aún no vendes aquí?',
@@ -186,23 +186,35 @@ $temas = [
 ];
 $tema = $temas[$rolVista];
 
-$emprendedoresCollage = [
-    [
-        'foto'    => BASE_URL . '/assets/img/comunidad/emprendedor1.jpg',
-        'negocio' => 'Textiles Cañete',
-        'frase'   => 'Artesanía tejida en San Vicente',
-    ],
-    [
-        'foto'    => BASE_URL . '/assets/img/comunidad/emprendedor2.jpg',
-        'negocio' => 'TecnoCañete',
-        'frase'   => 'Tecnología local desde Imperial',
-    ],
-    [
-        'foto'    => BASE_URL . '/assets/img/comunidad/emprendedor3.jpg',
-        'negocio' => 'Sabores del Valle',
-        'frase'   => 'Productos naturales de Nuevo Imperial',
-    ],
-];
+$emprendedoresCollage = [];
+$errorCargaTiendas = false;
+if ($rolVista === 'emprendedor') {
+    try {
+        $stmt = getConexion()->query(
+            "SELECT nombre_comercial, logo, rubro, distrito
+             FROM tiendas
+             WHERE estado = 'activa'
+             ORDER BY fecha_registro DESC, id DESC
+             LIMIT 3"
+        );
+
+        foreach ($stmt->fetchAll() as $tiendaActiva) {
+            $detalle = array_filter([
+                $tiendaActiva['rubro'] ?? '',
+                $tiendaActiva['distrito'] ?? '',
+            ]);
+
+            $emprendedoresCollage[] = [
+                'foto'    => url_imagen($tiendaActiva['logo'] ?? null),
+                'negocio' => $tiendaActiva['nombre_comercial'],
+                'frase'   => implode(' · ', $detalle),
+            ];
+        }
+    } catch (PDOException $e) {
+        error_log('No se pudieron cargar las tiendas del acceso emprendedor: ' . $e->getMessage());
+        $errorCargaTiendas = true;
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -272,19 +284,29 @@ $emprendedoresCollage = [
 
                     <?php if ($rolVista === 'emprendedor'): ?>
                         <div class="d-none d-md-grid gap-2 mt-4">
-                            <?php foreach ($emprendedoresCollage as $emp): ?>
-                                <div class="auth-collage-item d-flex align-items-center gap-3">
-                                    <img src="<?php echo e($emp['foto']); ?>"
-                                         alt="<?php echo e($emp['negocio']); ?>"
-                                         class="auth-collage-foto">
-                                    <div>
-                                        <div class="fw-bold small text-white"><?php echo e($emp['negocio']); ?></div>
-                                        <div class="small text-light opacity-75" style="font-size: 0.78rem;">
-                                            "<?php echo e($emp['frase']); ?>"
+                            <?php if (empty($emprendedoresCollage)): ?>
+                                <div class="auth-collage-item small text-light opacity-75">
+                                    <?php echo $errorCargaTiendas
+                                        ? 'No se pudieron cargar las tiendas en este momento.'
+                                        : 'Aún no hay tiendas activas para mostrar.'; ?>
+                                </div>
+                            <?php else: ?>
+                                <?php foreach ($emprendedoresCollage as $emp): ?>
+                                    <div class="auth-collage-item d-flex align-items-center gap-3">
+                                        <img src="<?php echo e($emp['foto']); ?>"
+                                             alt="<?php echo e($emp['negocio']); ?>"
+                                             class="auth-collage-foto">
+                                        <div>
+                                            <div class="fw-bold small text-white"><?php echo e($emp['negocio']); ?></div>
+                                            <?php if ($emp['frase'] !== ''): ?>
+                                                <div class="small text-light opacity-75" style="font-size: 0.78rem;">
+                                                    <?php echo e($emp['frase']); ?>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                     </div>
-                                </div>
-                            <?php endforeach; ?>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
                         </div>
                     <?php endif; ?>
                 </div>
