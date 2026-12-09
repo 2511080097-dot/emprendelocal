@@ -374,38 +374,6 @@ require_once __DIR__ . '/includes/header.php';
     </section>
 <?php endif; ?>
 
-<!-- Tiendas del portal -->
-<section class="container my-5">
-    <div class="d-flex justify-content-between align-items-end mb-4">
-        <div>
-            <h2 class="h4 seccion-titulo mb-1">Tiendas de nuestra comunidad</h2>
-            <p class="seccion-subtitulo mb-0">Ordenadas por relevancia y rotación diaria justa.</p>
-        </div>
-        <a class="btn btn-outline-marca btn-sm" href="<?php echo BASE_URL; ?>/tiendas.php">
-            Ver todas <i class="bi bi-arrow-right ms-1"></i>
-        </a>
-    </div>
-
-    <div class="row g-4">
-        <?php if (empty($tiendas)): ?>
-            <div class="col-12">
-                <?php echo render_estado_vacio(
-                    'Aún no hay tiendas activas',
-                    'Muy pronto verás aquí a los emprendedores verificados de Cañete.',
-                    'Registra tu tienda',
-                    BASE_URL . '/vende.php'
-                ); ?>
-            </div>
-        <?php else: ?>
-            <?php foreach ($tiendas as $tienda): ?>
-                <div class="col-md-4">
-                    <?php require __DIR__ . '/includes/tarjeta_tienda.php'; ?>
-                </div>
-            <?php endforeach; ?>
-        <?php endif; ?>
-    </div>
-</section>
-
 <!-- Productos -->
 <section class="container my-5">
     <div class="d-flex justify-content-between align-items-end mb-4">
@@ -432,6 +400,38 @@ require_once __DIR__ . '/includes/header.php';
             <?php foreach ($productos as $producto): ?>
                 <div class="col-6 col-md-4 col-lg-3">
                     <?php require __DIR__ . '/includes/tarjeta_producto.php'; ?>
+                </div>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
+</section>
+
+<!-- Tiendas del portal -->
+<section class="container my-5">
+    <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+            <h2 class="h4 seccion-titulo mb-1">Tiendas de nuestra comunidad</h2>
+            <p class="seccion-subtitulo mb-0">Ordenadas por relevancia y rotación diaria justa.</p>
+        </div>
+        <a class="btn btn-outline-marca btn-sm" href="<?php echo BASE_URL; ?>/tiendas.php">
+            Ver todas <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="row g-4">
+        <?php if (empty($tiendas)): ?>
+            <div class="col-12">
+                <?php echo render_estado_vacio(
+                    'Aún no hay tiendas activas',
+                    'Muy pronto verás aquí a los emprendedores verificados de Cañete.',
+                    'Registra tu tienda',
+                    BASE_URL . '/vende.php'
+                ); ?>
+            </div>
+        <?php else: ?>
+            <?php foreach ($tiendas as $tienda): ?>
+                <div class="col-md-4">
+                    <?php require __DIR__ . '/includes/tarjeta_tienda.php'; ?>
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>
