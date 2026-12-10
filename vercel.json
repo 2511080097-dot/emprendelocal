@@ -27,6 +27,10 @@
       "dest": "/api/index.php"
     },
     {
+      "src": "/index\\.html",
+      "dest": "/index.html"
+    },
+    {
       "src": "/assets/(.*)",
       "dest": "/assets/$1"
     },
