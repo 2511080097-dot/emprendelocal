@@ -41,7 +41,6 @@ EmprendeLocal es un marketplace local para descubrir tiendas y productos de empr
    Edita `config/google.php` con las credenciales creadas en Google Cloud Console. Configura en Google la URI de redirección `http://localhost/emprendelocal/auth/google_callback.php`, que debe coincidir exactamente con `GOOGLE_REDIRECT_URI`. No publiques ni compartas el archivo con tus credenciales. Sin credenciales, el resto del sitio funciona y el acceso con Google muestra un aviso.
 
 6. Abre [http://localhost/emprendelocal](http://localhost/emprendelocal).
-7. Para presentar y explorar los archivos de texto publicados en GitHub, abre [http://localhost/emprendelocal/index.html](http://localhost/emprendelocal/index.html). En Vercel, la página está disponible en `/index.html`.
 
 ## Cuentas de prueba
 
